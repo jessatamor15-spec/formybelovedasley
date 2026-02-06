@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine's Day Greeting Card</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --accent: #fb7185;
+      --bg: radial-gradient(circle at top, #3b0a1a, #0f0207);
+      --script: 'Segoe Script', 'Brush Script MT', cursive;
+      --border: floral;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: pink;
+      font-size: 16px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px 10px;
+    }
+    .subtitle {
+      margin-top: 8px;
+      font-family: var(--script);
+      font-size: 1.1rem;
+      color: #fda4af;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards 3.5s;
+    }
+    header h1 {
+      font-family: var(--script);
+      font-size: 2.8rem;
+      margin: 0;
+      color: #fecdd3;
+      animation: fadeIn 2s ease forwards, heartbeat 3s ease-in-out infinite 2s;
+      text-shadow: 0 0 8px rgba(251,113,133,0.6), 0 0 18px rgba(225,29,72,0.6);
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid rgba(255,255,255,0.6);
+      width: 0;
+      animation: typing 3.5s steps(30,end) forwards, blink 0.8s infinite;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    section {
+      background: rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+
+    /* Envelope */
+    .envelope {
+      position: relative;
+      background: #fff;
+      color: #7a102a;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .envelope.closed::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #be123c, #881337);
+    }
+    .message {
+      font-family: var(--script);
+      font-size: 1.3rem;
+      white-space: pre-wrap;
+    }
+
+    textarea, input, select, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px,1fr));
+      gap: 10px;
+      padding: 10px;
+      border: 8px solid transparent;
+      border-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Floral_border.svg/512px-Floral_border.svg.png') 30 stretch;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Countdown */
+    .countdown {
+      font-size: 1.4rem;
+      text-align: center;
+      color: #fecdd3;
+    }
+
+    /* Map placeholder */
+    .map {
+      height: 220px;
+      border-radius: 16px;
+      background: linear-gradient(135deg,#fb7185,#be123c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: .8;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Be My Valentine, Ash 💌</h1>
+  <p class="subtitle">from me, with all my love</p>
+  <button onclick="toggleMusic()">🎵 Music</button>
+</header>
+
+<main>
+  <section>
+    <h2>💖 Your Love Letter</h2>
+    <textarea id="msgInput" placeholder="Write your message..."></textarea>
+    <select id="sealSelect">
+      <option>Classic Wax</option>
+      <option>Rose Crest</option>
+      <option>Golden Heart</option>
+    </select>
+    <button onclick="openEnvelope()">Open Envelope</button>
+    <div class="envelope closed" id="envelope">
+      <div class="message" id="msgDisplay"></div>
+    </div>
+    <button onclick="generatePoem()">🔐 Secret Romantic Poem</button>
+    <p id="poem"></p>
+  </section>
+
+  <section>
+    <h2>📸 Our Memories</h2>
+    <input type="file" multiple accept="image/*" onchange="loadImages(this.files)">
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section>
+    <h2>⏳ Countdown to Valentine’s Day</h2>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <section>
+    <h2>🗺️ Places We Love</h2>
+    <div class="map">Virtual Memory Map (Pin locations concept)</div>
+  </section>
+</main>
+
+<footer>
+  Made with love ❤️
+</footer>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c8b9c96e2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* Falling hearts */
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = '❤';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = 4 + Math.random() * 6 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 10000);
+  }, 400);
+
+  function openEnvelope() {
+    const env = document.getElementById('envelope');
+    env.classList.remove('closed');
+    document.getElementById('msgDisplay').textContent = msgInput.value;
+  }
+
+  function generatePoem() {
+    const poems = [
+      'In every heartbeat, I find you waiting.',
+      'Our love is a quiet forever written in stars.',
+      'Even time softens when it passes by your smile.'
+    ];
+    poem.textContent = poems[Math.floor(Math.random()*poems.length)];
+  }
+
+  function loadImages(files) {
+    const g = document.getElementById('gallery');
+    for (const f of files) {
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      g.appendChild(img);
+    }
+  }
+
+  const music = document.getElementById('music');
+  function toggleMusic() {
+    music.paused ? music.play() : music.pause();
+  }
+
+  function updateCountdown() {
+    const target = new Date(new Date().getFullYear(),1,14);
+    const now = new Date();
+    if (now > target) target.setFullYear(target.getFullYear()+1);
+    const diff = target - now;
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    countdown.textContent = `${d} days ${h} hrs ${m} min`; 
+  }
+  setInterval(updateCountdown,1000);
+  updateCountdown();
+</script>
+</body>
+</html>
